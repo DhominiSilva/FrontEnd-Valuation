@@ -1,0 +1,23 @@
+#notificacao{
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    min-width: 220px;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--borda-total);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+#notificacao.sucesso{
+    background-color: #2E7D5B;
+}
+
+#notificacao.erro{
+    background-color: #961f1f;
+}

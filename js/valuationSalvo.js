@@ -61,13 +61,21 @@ document.getElementById("tbody-tabela").addEventListener("click", async event =>
             }
 
             await api.update(botao.dataset.id, { precoAcao });
+            mostrarNotificacao("Valuation salvo!", "sucesso");
         } else if (botao.dataset.acao === "excluir") {
             await api.delete(botao.dataset.id);
+            mostrarNotificacao("Valuation excluído!", "sucesso");
         }
+    } catch (error) {
+        mostrarNotificacao("Valuation invalido!", "erro");
+        botao.disabled = false;
+        return;
+    }
 
+    try {
         await ui.renderizarDados();
     } catch (error) {
-        window.alert(error.message);
+        mostrarNotificacao("Não foi possível atualizar a lista!", "erro");
         botao.disabled = false;
     }
 });
