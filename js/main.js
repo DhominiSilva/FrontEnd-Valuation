@@ -26,7 +26,7 @@ document.querySelector(".salvar-preco").addEventListener("click", async () => {
             timeStyle: 'short'
         }).format(new Date());
         const indicadorSalvamento = document.getElementById('ultimo-salvamento');
-        indicadorSalvamento.textContent = `Último cadastro/atualização: ${dataHora}`;
+        indicadorSalvamento.textContent = `Atualização em: ${dataHora}`;
         indicadorSalvamento.hidden = false;
         console.log("Salvo:", resultado);
     }catch(error){

@@ -91,8 +91,13 @@
                     </div>
                     
                     <div id="salvar-preco-teto">
-                        <button type="button" class="salvar-preco">Salvar preço teto</button>
-                        <button type="button" class="reset" onclick="reset()">Reset</button>
+                        <p id="ultimo-salvamento" aria-live="polite" hidden></p>
+                        <div class="botoes-salvar">
+                            <div class="salvar-controle">
+                                <button type="button" class="salvar-preco">Salvar preço teto</button>
+                            </div>
+                            <button type="button" class="reset" onclick="reset()">Reset</button>
+                        </div>
                     </div>
 
                 </div>
@@ -121,16 +126,6 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td data-label="Ano">2025</td>
-                            <td data-label="Lucro líquido">
-                                <div class="editavel campo-input">
-                                    <input type="text" id="ll-2025" onfocus="limparCampo('ll-2025')" oninput="calcular()" onblur="formatarMoeda('ll-2025')">
-                                </div>
-                            </td>
-                            <td data-label="Crescimento">-</td>
-                            <td data-label="VPL">-</td>
-                        </tr>
 
                         <tr>
                             <td data-label="Ano">2026</td>
@@ -139,11 +134,7 @@
                                     <input type="text" id="ll-2026"  onfocus="limparCampo('ll-2026')" oninput="calcular()" onblur="formatarMoeda('ll-2026')">
                                 </div>
                             </td>
-                            <td data-label="Crescimento">
-                                <div class="campo-input-crescimento editavel">
-                                    <input type="text" id="crescimento-2026" onfocus="limparCampo('crescimento-2026')" oninput="calcular()" onblur="formatarPorcentagem('crescimento-2026')">
-                                </div>
-                            </td>
+                            <td data-label="Crescimento">-</td>
                             <td data-label="VPL">
                                 <input type="text" id="vpl-2026" disabled oninput="calcular()" onblur="formatarMoeda('vpl-2026')">
                             </td>
@@ -226,7 +217,7 @@
                         <div class="campo-linha-mobile">
                             <div class="campo-fcd">
                                 <img src="../img/icon-margem-seguranca.png" alt="calculadora" style="width: 40px; height: 40px; margin-right: 5px;">
-                                <label>Margem de segurança</label>
+                                <label>Upside</label>
                                 <div class="campo-input">
                                     <input type="text" id="card-margem-seguranca" disabled oninput="calcular()" onblur="formatarPorcentagem('margem-seguranca')">
                                 </div>

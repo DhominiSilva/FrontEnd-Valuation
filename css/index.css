@@ -81,14 +81,24 @@ body{
 #salvar-preco-teto{
     background-color: var(--cor-titulo);
     display: flex;
-    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
     padding: 2.5%;
     border-top: solid 0.1rem rgb(129, 129, 129);
     border-radius: 0 0 0.5rem 0.5rem;
 }
 
+.botoes-salvar{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
 #salvar-preco-teto button{
     color: white;
+    font-size: 1rem;
     font-weight: 700;
     padding: 1.5%;
     border-radius: var(--borda-total);
@@ -96,9 +106,23 @@ body{
     cursor:pointer;
 }
 
+.salvar-controle{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    gap: 0.4rem;
+}
+
+#ultimo-salvamento{
+    color: var(--cor-fonte-titulo);
+    font-size: 1rem;
+    text-align: center;
+}
+
 .salvar-preco{
     background-color: #2E7D5B;
-    width:50%;
+    width: 100%;
 }
 
 .salvar-preco:hover{

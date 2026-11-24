@@ -23,7 +23,7 @@ const definirValor = (id, valor) => {
 function camposValidos() {
     const campos = [
         'payout', 'taxa-desconto', 'ex-tesouraria', 'patrimonio-liquido', 
-        'preco-acao', 'll-2025', 'll-2026', 'crescimento-2026', 
+        'preco-acao', 'll-2026', 
         'crescimento-2027', 'crescimento-2028', 'crescimento-perpetuo'
     ];
     return campos.every(id => !isNaN(limparFormatacao(id)));
@@ -108,13 +108,12 @@ function calcular() {
     const tesouraria = limparFormatacao('ex-tesouraria');
     const patrimonioLiquido = limparFormatacao('patrimonio-liquido');
     const precoAcao = limparFormatacao('preco-acao');
-    const ll2025 = limparFormatacao('ll-2025');
     const ll2026 = limparFormatacao('ll-2026');
 
     // Calculo do ROE e Crescimento Esperado
     let roe;
     if(!alteradoManualmente.roe){
-        roe = (ll2025 / patrimonioLiquido) * 100;
+        roe = (ll2026 / patrimonioLiquido) * 100;
         definirValor('roe', numeroPorcentagem(roe));
     }else{
         roe = limparFormatacao('roe');
@@ -132,9 +131,6 @@ function calcular() {
     // Projeção 2026
     const vpl2026 = ll2026 / Math.pow(1 + (taxaDesconto / 100), 1);
     definirValor('vpl-2026', numeroMoeda(vpl2026));
-
-    const crescimento2026 = ((ll2026 - ll2025) / ll2025) * 100;
-    definirValor('crescimento-2026', numeroPorcentagem(crescimento2026));
 
     // Projeção dos Anos Seguintes
     const anosProjetados = quantidadeAnos === 3 ? [2027, 2028] : [2027, 2028, 2029, 2030];
@@ -315,9 +311,7 @@ function reset() {
     definirValor('ex-tesouraria', numeroFormatado(0));
     definirValor('patrimonio-liquido', numeroMoeda(0));
     definirValor('preco-acao', numeroMoeda(0));
-    definirValor('ll-2025', numeroMoeda(0));
     definirValor('ll-2026', numeroMoeda(0));
-    definirValor('crescimento-2026', numeroPorcentagem(0));
     definirValor('crescimento-2027', numeroPorcentagem(0));
     definirValor('crescimento-2028', numeroPorcentagem(0));
     definirValor('crescimento-perpetuo', numeroPorcentagem(3));
