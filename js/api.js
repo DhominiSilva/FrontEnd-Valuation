@@ -21,6 +21,18 @@ const api = {
         return resposta.json();
     },
 
+    async update(id, dados){
+        const resposta = await fetch(`${API_BASE_URL}/v1/save/${id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
+        if (!resposta.ok) { throw new Error(`Erro ao atualizar os dados ${resposta.status}`); }
+        return resposta.status;
+    },
+
     async delete(id){
         try{
             const response = await fetch(`${API_BASE_URL}/v1/list/${id}`, {

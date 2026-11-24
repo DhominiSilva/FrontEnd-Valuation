@@ -16,10 +16,18 @@ document.querySelector(".salvar-preco").addEventListener("click", async () => {
         crescimento2030: limparFormatacao('crescimento-2030'),
         crescimentoPerp: limparFormatacao('crescimento-perpetuo'),
         precoTeto: limparFormatacao('card-preco-por-acao'),
+        projecao: document.getElementById('ll-2030') ? '5 anos' : '3 anos',
         anotacoes: document.getElementById('texto-anotacoes').value
     };
     try{
         const resultado = await api.save(dados);
+        const dataHora = new Intl.DateTimeFormat('pt-BR', {
+            dateStyle: 'short',
+            timeStyle: 'short'
+        }).format(new Date());
+        const indicadorSalvamento = document.getElementById('ultimo-salvamento');
+        indicadorSalvamento.textContent = `Último cadastro/atualização: ${dataHora}`;
+        indicadorSalvamento.hidden = false;
         console.log("Salvo:", resultado);
     }catch(error){
         console.error("Falha ao salvar:", error);

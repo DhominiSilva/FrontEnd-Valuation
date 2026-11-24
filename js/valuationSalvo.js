@@ -24,6 +24,16 @@ const ui = {
                     <td>${dado.anosProjetados}</td>
                     <td> <input type="text" class="upside ${classeUpside}" value="${formatarNumeros(upside)}%" disabled> </td>
                     <td>${formatarData(dado.data)}</td>
+                    <td>
+                        <div class="acoes-container">
+                            <button type="button" class="botao-acao" data-acao="salvar" data-id="${dado.id}" aria-label="Salvar preço de ${dado.ticker}">
+                                <img class="icone-acao" src="../img/icon-salvar.png" alt="">
+                            </button>
+                            <button type="button" class="botao-acao" data-acao="excluir" data-id="${dado.id}" aria-label="Excluir registro de ${dado.ticker}">
+                                <img class="icone-acao" src="../img/icon-excluir.png" alt="">
+                            </button>
+                        </div>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -33,9 +43,43 @@ const ui = {
         }
 
     }
-    
 
 };
+
+document.getElementById("tbody-tabela").addEventListener("click", async event => {
+    const botao = event.target.closest(".botao-acao");
+    if (!botao) return;
+
+    botao.disabled = true;
+    try {
+        if (botao.dataset.acao === "salvar") {
+            const linha = botao.closest("tr");
+            const inputPreco = linha.querySelector(".editavel");
+            const precoAcao = converterNumero(inputPreco.value);
+            if (!Number.isFinite(precoAcao) || precoAcao <= 0) {
+                throw new Error("Informe um preço válido maior que zero.");
+            }
+
+            await api.update(botao.dataset.id, { precoAcao });
+        } else if (botao.dataset.acao === "excluir") {
+            await api.delete(botao.dataset.id);
+        }
+
+        await ui.renderizarDados();
+    } catch (error) {
+        window.alert(error.message);
+        botao.disabled = false;
+    }
+});
+
+function converterNumero(valor) {
+    const normalizado = valor.trim().replace(/[R$%\s]/g, "");
+    const formatoBrasileiro = normalizado.includes(",");
+    const numero = formatoBrasileiro
+        ? normalizado.replace(/\./g, "").replace(",", ".")
+        : normalizado;
+    return Number(numero);
+}
 
 function formatarNumeros(valor, casas = 2) {
     const fator = Math.pow(10, casas);

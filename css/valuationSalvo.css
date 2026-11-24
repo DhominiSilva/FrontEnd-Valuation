@@ -87,6 +87,38 @@ td{
     color: var(--cor-fonte);
 }
 
+.acoes-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.icone-acao{
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
+.botao-acao{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.botao-acao:disabled{
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.botao-acao:focus-visible{
+    outline: 2px solid var(--cor-fonte-titulo);
+    outline-offset: 2px;
+}
+
 input{
     border-radius: var(--borda-input);
     border: none;
