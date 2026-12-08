@@ -1,0 +1,9 @@
+# Pasta que será publicada (a raiz do projeto)
+[build]
+  publish = "."
+
+# Redireciona a raiz do site para a página principal
+[[redirects]]
+  from = "/"
+  to = "/html/index.html"
+  status = 302
